@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TIDAL</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app">
+    <section id="consentScreen" class="screen active centerScreen">
+      <div class="panel narrow">
+        <p class="eyebrow">Research Study</p>
+        <h1>Online Shopping Experience</h1>
+        <p>You will browse a small online store and choose five products you would consider buying.</p>
+        <p>Your participation is voluntary and anonymous. We record your responses and basic browsing behavior, such as which products you viewed and selected.</p>
+        <div class="notice">Please complete this study on a desktop or laptop computer.</div>
+        <label class="checkline"><input id="deviceCheck" type="checkbox" /> I confirm that I am using a desktop or laptop computer.</label>
+        <label class="checkline"><input id="consentCheck" type="checkbox" /> I agree to participate in this study.</label>
+        <button id="startBtn" class="primary" disabled>Start</button>
+      </div>
+    </section>
+
+    <section id="introScreen" class="screen centerScreen">
+      <div class="panel narrow cleanIntro">
+        <p class="eyebrow">TIDAL</p>
+        <h1>Everyday essentials for work, home, and daily routines.</h1>
+        <p>Imagine you are browsing TIDAL for yourself. Please choose exactly five products that you would consider buying.</p>
+        <p>You may choose products of the same type or from different types. There is no right or wrong choice. Please browse naturally.</p>
+        <button id="goStoreBtn" class="primary">Enter Store</button>
+      </div>
+    </section>
+
+    <section id="storeScreen" class="screen storeScreen">
+      <nav class="topNav" aria-label="Store navigation">
+        <div class="brandMark">TIDAL</div>
+        <div class="navLinks" aria-hidden="true">
+          <span>New In</span><span>Home</span><span>Desk</span><span>Bags</span><span>Tech</span>
+        </div>
+        <div class="cartPill"><span id="selectedCount">0</span>/5</div>
+      </nav>
+
+      <header class="storeHeader">
+        <div>
+          <p class="eyebrow">The essentials edit</p>
+          <h1>Small goods for everyday use.</h1>
+          <p>Browse the collection and add five products to your basket.</p>
+        </div>
+      </header>
+
+      <div class="shopLayout">
+        <aside class="sidebar" aria-label="Filters">
+          <h2>Categories</h2>
+          <button class="filter active" type="button" data-filter="All">All</button>
+          <button class="filter" type="button" data-filter="Drinkware">Drinkware</button>
+          <button class="filter" type="button" data-filter="Bags">Bags</button>
+          <button class="filter" type="button" data-filter="Stationery">Stationery</button>
+          <button class="filter" type="button" data-filter="Desk">Desk</button>
+          <button class="filter" type="button" data-filter="Tech">Tech</button>
+          <button class="filter" type="button" data-filter="Home">Home</button>
+        </aside>
+
+        <section class="productArea">
+          <div class="sectionHeader">
+            <div>
+              <p class="eyebrow">Shop</p>
+              <h2 id="collectionTitle">All products</h2>
+            </div>
+            <div class="sortLine">12 items</div>
+          </div>
+          <div id="storeGrid" class="grid"></div>
+        </section>
+      </div>
+
+      <div class="stickyBar">
+        <p id="storeHint">Add five products to continue.</p>
+        <button id="continueBtn" class="primary" disabled>Continue</button>
+      </div>
+    </section>
+
+    <section id="surveyScreen" class="screen centerScreen">
+      <div class="panel surveyPanel">
+        <div class="surveyTop">
+          <p id="surveyProgress" class="eyebrow">Questions</p>
+          <div class="progressTrack"><div id="progressFill" class="progressFill"></div></div>
+        </div>
+        <h1 id="surveyTitle">A few questions</h1>
+        <p id="surveyInstruction">Please answer the following items based on your experience.</p>
+        <form id="surveyForm" class="surveyForm"></form>
+        <div class="surveyActions">
+          <button id="surveyBackBtn" class="secondary" type="button">Back</button>
+          <button id="surveyNextBtn" class="primary" type="button">Next</button>
+        </div>
+        <p id="surveyError" class="errorMsg" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section id="completeScreen" class="screen centerScreen">
+      <div class="panel narrow">
+        <p class="eyebrow">Complete</p>
+        <h1>Thank you!</h1>
+        <p>Your completion code is:</p>
+        <div class="code">TIDAL2026</div>
+        <p class="small">For pilot testing, you can download this participant's data below.</p>
+        <div class="buttonRow">
+          <button id="downloadJsonBtn" class="secondary">Download JSON</button>
+          <button id="downloadCsvBtn" class="secondary">Download CSV</button>
+        </div>
+        <button id="restartBtn" class="textBtn">Restart demo</button>
+      </div>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
