@@ -154,8 +154,8 @@ button:disabled { cursor: not-allowed; opacity: .45; transform: none; }
 .productImageWrap img {
   display: block;
   height: 100%;
-  object-fit: contain;
-  padding: 24px;
+  object-fit: cover;
+  padding: 0;
   transition: transform .45s ease;
   width: 100%;
 }
